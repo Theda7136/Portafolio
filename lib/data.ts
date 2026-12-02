@@ -43,7 +43,7 @@ export const proyectos: Proyecto[] = [
     descripcion:
       "Reportes de jornada para equipos de obra. Grok lee las notas del supervisor, detecta el cuello de botella y marca el proyecto en riesgo si hace falta. El reporte se guarda antes de llamar a la IA.",
     stack: ["Next.js", "TypeScript", "Prisma", "SQLite", "Grok"],
-    enlaces: [{ texto: "Código", url: "https://github.com/Theda7136/ops-leak" }, { texto: "En desarrollo" }],
+    enlaces: [{ texto: "Ver demo", url: "/demo-opsleak.mp4" }, { texto: "Código", url: "https://github.com/Theda7136/ops-leak" }, { texto: "En desarrollo" }],
   },
   {
     nombre: "Dental Marketing AI",
@@ -60,6 +60,7 @@ export const proyectos: Proyecto[] = [
       "Revisión de contratos con reglas locales y Gemini. Auditándolo encontré un regex que bloqueaba el servidor 7,2 segundos; ahora tarda 0,37 ms.",
     stack: ["Node.js", "SQLite", "Gemini", "Vitest"],
     enlaces: [
+      { texto: "Ver demo", url: "/demo-auditor-inteligente.mp4" },
       { texto: "Código", url: "https://github.com/Theda7136/Auditorinteligente" },
       { texto: "Leer el caso", url: "https://www.linkedin.com/feed/update/urn:li:activity:7533407346602217472/" },
     ],
