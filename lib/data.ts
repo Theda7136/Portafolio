@@ -73,7 +73,7 @@ export const openSource = [
   { repo: "gateweavehq/track", pr: 414, titulo: "Botón para copiar el enlace de un issue", estado: "Fusionado" },
   { repo: "Blandskron/KronFlow", pr: 8, titulo: "Estilos del frontend con CSP estricta", estado: "Fusionado" },
   { repo: "Blandskron/KronFlow", pr: 7, titulo: "Inbox al entrar por enlace directo", estado: "Fusionado" },
-  { repo: "Blandskron/KronDocs", pr: 131, titulo: "Sesión con cookie HttpOnly y gateway", estado: "En revisión" },
+  { repo: "Blandskron/KronDocs", pr: 131, titulo: "Sesión con cookie HttpOnly y gateway", estado: "Fusionado" },
 ] as const;
 
 export const stack =
