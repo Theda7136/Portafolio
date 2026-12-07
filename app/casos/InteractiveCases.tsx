@@ -50,7 +50,7 @@ const cases: ProjectCase[] = [
       },
     ],
     closing:
-      "Va en la versión v0.6.0-rc.1, sigue en desarrollo y todavía no tiene demostración pública.",
+      "Cada recomendación espera revisión humana antes de convertirse en oportunidad.",
     featured: true,
   },
   {
