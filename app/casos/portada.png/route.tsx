@@ -2,15 +2,12 @@ import { ImageResponse } from "next/og";
 
 export const dynamic = "force-static";
 
-export const alt =
-  "Mi portafolio se puede tocar, con Opportunity Graph como proyecto destacado";
-export const size = {
+const size = {
   width: 1200,
   height: 630,
 };
-export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export function GET() {
   return new ImageResponse(
     (
       <div
