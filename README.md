@@ -1,5 +1,7 @@
 # Portafolio de Daniel Coy Muñoz
 
+![Portafolio de Daniel Coy en escritorio y celular](docs/portada.svg)
+
 Sitio estático hecho con Next.js 15 y TypeScript. Todo el contenido (textos, proyectos, PRs) está en `lib/data.ts`.
 
 ```bash
