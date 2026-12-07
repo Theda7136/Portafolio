@@ -8,19 +8,58 @@ type CaseOption = {
 };
 
 type ProjectCase = {
+  id: string;
   name: string;
   title: string;
   intro: string;
+  status: string;
   options: CaseOption[];
   closing: string;
+  codeUrl?: string;
+  featured?: boolean;
 };
 
 const cases: ProjectCase[] = [
   {
+    id: "opportunity-graph",
+    name: "Opportunity Graph",
+    title: "Señales comerciales con evidencia, no corazonadas",
+    intro:
+      "Para negocios que venden a otras empresas: empresas objetivo, señales con evidencia y oportunidades con siguiente paso claro.",
+    status: "Proyecto destacado · Privado · En desarrollo",
+    options: [
+      {
+        label: "Señales",
+        result:
+          "Una señal queda guardada con fecha, enlace y evidencia para revisarla antes de convertirla en oportunidad.",
+      },
+      {
+        label: "Empresas",
+        result:
+          "Cada empresa objetivo queda en un directorio privado con ficha, contacto, notas y etiquetas.",
+      },
+      {
+        label: "Oportunidades",
+        result:
+          "La oportunidad conecta empresa, señal y oferta, con siguiente paso y fecha de seguimiento.",
+      },
+      {
+        label: "Radar",
+        result:
+          "El radar busca señales y deja recomendaciones para aceptar o descartar con revisión humana.",
+      },
+    ],
+    closing:
+      "Va en la versión v0.6.0-rc.1, sigue en desarrollo y todavía no tiene demostración pública.",
+    featured: true,
+  },
+  {
+    id: "dental-marketing-ai",
     name: "Dental Marketing AI",
     title: "Contenido clínico con revisión previa",
     intro:
       "Para una clínica piloto, el material autorizado se convierte en propuestas listas para revisar.",
+    status: "Privado · Clínica piloto",
     options: [
       {
         label: "Foto",
@@ -46,9 +85,11 @@ const cases: ProjectCase[] = [
     closing: "Nada se publica sin revisión manual.",
   },
   {
+    id: "auditor-inteligente",
     name: "Auditor Inteligente",
     title: "Un contrato no se revisa a ciegas",
     intro: "La herramienta señala riesgos para preparar mejor una negociación.",
+    status: "Público · 110 pruebas",
     options: [
       {
         label: "Reglas locales",
@@ -62,11 +103,14 @@ const cases: ProjectCase[] = [
       },
     ],
     closing: "Tiene 110 pruebas y no sustituye el criterio de un abogado.",
+    codeUrl: "https://github.com/Theda7136/Auditorinteligente",
   },
   {
+    id: "opsleak",
     name: "OpsLeak",
     title: "El reporte de campo contra el presupuesto",
     intro: "Cada reporte junta lo que pasó en el proyecto y lo que costó.",
+    status: "Público · Reportes de campo",
     options: [
       {
         label: "Horas",
@@ -85,16 +129,27 @@ const cases: ProjectCase[] = [
       },
     ],
     closing: "Si el análisis falla, el reporte no se pierde.",
+    codeUrl: "https://github.com/Theda7136/ops-leak",
   },
 ];
 
-function ProjectCard({ project }: { project: ProjectCase }) {
+function ProjectPanel({ project }: { project: ProjectCase }) {
   const [selected, setSelected] = useState(0);
 
   return (
-    <article className="case-card">
-      <p className="case-name">{project.name}</p>
-      <h2>{project.title}</h2>
+    <article
+      className={project.featured ? "case-panel case-panel-featured" : "case-panel"}
+      id={`panel-${project.id}`}
+      role="tabpanel"
+      aria-labelledby={`tab-${project.id}`}
+    >
+      <div className="case-panel-head">
+        <div>
+          <p className="case-name">{project.name}</p>
+          <h2>{project.title}</h2>
+        </div>
+        <span className="case-status">{project.status}</span>
+      </div>
       <p className="case-intro">{project.intro}</p>
       <div className="case-options" aria-label={`Opciones de ${project.name}`}>
         {project.options.map((option, index) => (
@@ -112,12 +167,27 @@ function ProjectCard({ project }: { project: ProjectCase }) {
       <p className="case-result" aria-live="polite">
         {project.options[selected].result}
       </p>
-      <p className="case-closing">{project.closing}</p>
+      <div className="case-panel-foot">
+        <p className="case-closing">{project.closing}</p>
+        {project.codeUrl ? (
+          <a
+            className="case-code-link"
+            href={project.codeUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Ver código
+          </a>
+        ) : null}
+      </div>
     </article>
   );
 }
 
 export default function InteractiveCases() {
+  const [activeProject, setActiveProject] = useState(cases[0].id);
+  const project = cases.find((item) => item.id === activeProject) ?? cases[0];
+
   return (
     <main className="cases-shell">
       <nav className="cases-nav">
@@ -140,13 +210,13 @@ export default function InteractiveCases() {
         <p className="cases-kicker">Portafolio interactivo</p>
         <h1>Mi portafolio se puede tocar</h1>
         <p>
-          Tres casos de proyectos reales para probar qué entra, qué queda preparado y qué
-          revisa una persona.
+          Cuatro proyectos separados en pestañas para probar qué entra, qué queda
+          preparado y qué revisa una persona.
         </p>
         <div className="cases-numbers">
           <div>
-            <span>3</span>
-            <small>casos para probar</small>
+            <span>4</span>
+            <small>proyectos para probar</small>
           </div>
           <div>
             <span>110</span>
@@ -155,19 +225,26 @@ export default function InteractiveCases() {
         </div>
       </header>
 
-      <section className="cases-grid" aria-label="Casos de proyectos">
-        {cases.map((project) => (
-          <ProjectCard key={project.name} project={project} />
-        ))}
-        <article className="case-card case-card-muted">
-          <p className="case-name">Opportunity Graph</p>
-          <h2>También muestro lo que sigue en desarrollo</h2>
-          <p className="case-intro">
-            Proyecto privado para negocios que venden a otras empresas. Va en la versión
-            v0.6.0-rc.1 y todavía no tiene demostración pública.
-          </p>
-          <p className="case-closing">Prefiero decir en qué punto va cada proyecto.</p>
-        </article>
+      <section className="cases-tabs-section" aria-label="Proyectos">
+        <div className="cases-tabs" role="tablist" aria-label="Elegir proyecto">
+          {cases.map((item) => (
+            <button
+              key={item.id}
+              id={`tab-${item.id}`}
+              type="button"
+              role="tab"
+              aria-selected={item.id === activeProject}
+              aria-controls={`panel-${item.id}`}
+              className={
+                item.id === activeProject ? "case-tab active" : "case-tab"
+              }
+              onClick={() => setActiveProject(item.id)}
+            >
+              {item.name}
+            </button>
+          ))}
+        </div>
+        <ProjectPanel key={project.id} project={project} />
       </section>
 
       <section className="cases-contact">
