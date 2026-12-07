@@ -3,6 +3,7 @@ import InteractiveCases from "./InteractiveCases";
 import "./casos.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portafolio-ovcz.vercel.app"),
   title: "Casos para probar · Daniel Coy Muñoz",
   description:
     "Cuatro proyectos de Daniel Coy separados en pestañas, con Opportunity Graph como proyecto destacado.",

@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
 
+export const dynamic = "force-static";
+
 export const alt =
   "Mi portafolio se puede tocar, con Opportunity Graph como proyecto destacado";
 export const size = {
