@@ -26,7 +26,7 @@ const cases: ProjectCase[] = [
     title: "Señales comerciales con evidencia, no corazonadas",
     intro:
       "Para negocios que venden a otras empresas: empresas objetivo, señales con evidencia y oportunidades con siguiente paso claro.",
-    status: "Proyecto destacado · Privado · En desarrollo",
+    status: "Proyecto destacado · Privado",
     options: [
       {
         label: "Señales",
