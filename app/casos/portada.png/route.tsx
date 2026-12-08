@@ -48,7 +48,7 @@ export function GET() {
               maxWidth: 900,
             }}
           >
-            Mi portafolio se puede tocar
+            Cuatro casos, sin humo
           </div>
           <div
             style={{
@@ -74,7 +74,7 @@ export function GET() {
               style={{
                 display: "flex",
                 border: "2px solid #31516e",
-                borderRadius: 999,
+                borderRadius: "4px 20px 4px 20px",
                 padding: "12px 22px",
                 fontSize: 25,
                 color: name === "Opportunity Graph" ? "#06231f" : "#f5f8fa",
