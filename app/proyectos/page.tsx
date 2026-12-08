@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/casos/portada.png",
+        url: "/cuatro-casos/portada.png",
         width: 1200,
         height: 630,
         alt: "Cuatro casos, sin humo, con Opportunity Graph como proyecto destacado",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: "Cuatro casos, sin humo",
     description:
       "Cuatro proyectos separados en pestañas, con Opportunity Graph como proyecto destacado.",
-    images: ["/casos/portada.png"],
+    images: ["/cuatro-casos/portada.png"],
   },
 };
 
