@@ -160,6 +160,7 @@ function ProjectPanel({ project }: { project: ProjectCase }) {
             aria-pressed={index === selected}
             onClick={() => setSelected(index)}
           >
+            <span className="case-button-index">{String(index + 1).padStart(2, "0")}</span>
             {option.label}
           </button>
         ))}
@@ -208,7 +209,7 @@ export default function InteractiveCases() {
 
       <header className="cases-header">
         <p className="cases-kicker">Portafolio interactivo</p>
-        <h1>Mi portafolio se puede tocar</h1>
+        <h1>Cuatro casos, sin humo</h1>
         <p>
           Cuatro proyectos separados en pestañas para probar qué entra, qué queda
           preparado y qué revisa una persona.
@@ -227,7 +228,7 @@ export default function InteractiveCases() {
 
       <section className="cases-tabs-section" aria-label="Proyectos">
         <div className="cases-tabs" role="tablist" aria-label="Elegir proyecto">
-          {cases.map((item) => (
+          {cases.map((item, index) => (
             <button
               key={item.id}
               id={`tab-${item.id}`}
@@ -240,7 +241,8 @@ export default function InteractiveCases() {
               }
               onClick={() => setActiveProject(item.id)}
             >
-              {item.name}
+              <span className="case-tab-index">{String(index + 1).padStart(2, "0")}</span>
+              <span>{item.name}</span>
             </button>
           ))}
         </div>
